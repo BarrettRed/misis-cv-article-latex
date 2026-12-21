@@ -12,6 +12,7 @@
 *.fdb_latexmk
 *.xdv
 *.pdf
+!/figures/trade.pdf
 
 /build/
 example/build/*

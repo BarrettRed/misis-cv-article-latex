@@ -12,13 +12,11 @@ example:
 	mkdir -p example/build
 	cd example && $(LATEX) -o build example.tex
 
-# Zip for Overleaf: class, blank template, and docs. The sample article stays out.
-dist: 
-	rm -rf dist
-	mkdir -p dist/misis-article
-	cp misisarticle.cls article.tex README.md LICENSE dist/misis-article/
-	cd dist && zip -r misis-article.zip misis-article
-	rm -rf dist/misis-article
+# Include all figures used by article.tex, including the PDF plot.
+PYTHON ?= python
+dist:
+	mkdir -p dist
+	$(PYTHON) -m zipfile -c dist/misis-article.zip article.tex misisarticle.cls figures README.md LICENSE
 
 clean:
 	rm -rf build example/build dist
